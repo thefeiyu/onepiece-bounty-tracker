@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>One Piece Bounty Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <h1>One Piece Bounty Tracker</h1>
+      <p class="lede">Every bounty revealed in the anime, through episode <span id="latestEp">1180</span>. Pick characters, then click a marker to see the poster.</p>
+    </header>
+
+    <section class="controls" aria-label="Chart controls">
+      <div class="field picker">
+        <label for="charSelect">Add a character</label>
+        <select id="charSelect"></select>
+      </div>
+
+      <div class="field">
+        <label for="spoilerEp">Spoiler shield</label>
+        <div class="shield">
+          <input id="spoilerEp" type="number" inputmode="numeric" min="1" placeholder="Episode you're on" aria-describedby="shieldStatus">
+          <button type="button" id="spoilerToggle" class="switch" role="switch" aria-checked="false" aria-label="Spoiler shield">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="switch-text">Off</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="xLabel">X axis</span>
+        <div class="toggle" role="radiogroup" aria-labelledby="xLabel">
+          <button type="button" role="radio" data-x="episode" aria-checked="true">Episode</button>
+          <button type="button" role="radio" data-x="year" aria-checked="false">In-world year</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="yLabel">Bounty scale</span>
+        <div class="toggle" role="radiogroup" aria-labelledby="yLabel">
+          <button type="button" role="radio" data-y="linear" aria-checked="true">Linear</button>
+          <button type="button" role="radio" data-y="log" aria-checked="false">Log</button>
+        </div>
+      </div>
+    </section>
+    <p id="shieldStatus" class="shield-status" aria-live="polite"></p>
+
+    <div class="chips-row">
+      <ul id="chips" class="chips" aria-label="Characters on the chart"></ul>
+      <button type="button" id="clearAll" class="link-btn">Clear all</button>
+    </div>
+
+    <section class="chart-panel" aria-label="Bounty chart">
+      <div id="chart" class="chart"></div>
+      <div id="tooltip" class="tooltip" role="status" hidden></div>
+      <p id="empty" class="empty" hidden>Add a character from the list above to plot their bounties.</p>
+    </section>
+
+    <section class="arc-key" aria-labelledby="arcKeyTitle">
+      <h2 id="arcKeyTitle">Arcs on this chart</h2>
+      <ul id="arcLegend" class="arc-legend"></ul>
+    </section>
+
+    <footer class="foot">
+      <p>Episode numbers marked ≈ are estimates. Fan-made reference; One Piece belongs to Eiichiro Oda, Shueisha and Toei Animation. Character details link to the <a href="https://onepiece.fandom.com/wiki/One_Piece_Wiki" target="_blank" rel="noopener">One Piece Wiki</a>.</p>
+    </footer>
+  </main>
+
+  <dialog id="posterDialog" class="poster-dialog" aria-labelledby="posterName">
+    <div class="poster-shell">
+      <button type="button" class="close-btn" id="closePoster" aria-label="Close">×</button>
+      <figure class="poster">
+        <p class="poster-wanted" aria-hidden="true">Wanted</p>
+        <div class="poster-photo">
+          <img id="posterImg" alt="">
+          <div id="posterMissing" class="poster-missing" hidden>
+            <span>No image yet</span>
+            <code id="posterPath"></code>
+          </div>
+        </div>
+        <p class="poster-terms" id="posterTerms">Dead or alive</p>
+        <figcaption>
+          <span class="poster-name" id="posterName"></span>
+          <span class="poster-amount" id="posterAmount"></span>
+        </figcaption>
+      </figure>
+      <dl class="poster-meta">
+        <div><dt>Crew</dt><dd id="metaCrew"></dd></div>
+        <div><dt>Arc</dt><dd id="metaArc"></dd></div>
+        <div><dt>Episode</dt><dd id="metaEp"></dd></div>
+        <div><dt>Year issued</dt><dd id="metaYear"></dd></div>
+      </dl>
+      <p class="poster-note" id="metaNote" hidden></p>
+      <div class="poster-nav">
+        <button type="button" id="prevBounty">Previous</button>
+        <a id="wikiLink" target="_blank" rel="noopener">Wiki page</a>
+        <button type="button" id="nextBounty">Next</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data/bounties.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
